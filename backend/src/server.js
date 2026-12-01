@@ -2,7 +2,7 @@
 import app from './app.js';
 import {
   ejecutarCierreAutomaticoActividades
-} from './routes/actividades.routes.js';
+} from './modules/actividades/actividades.composicion.js';
 
 const PORT = process.env.PORT || 3000;
 const INTERVALO_CIERRE_AUTOMATICO = 60 * 1000;

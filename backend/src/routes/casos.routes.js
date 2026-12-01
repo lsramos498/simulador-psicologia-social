@@ -32,33 +32,11 @@ import { crearRepositorioCasos } from '../modules/casos/casos.repository.js';
 import { crearServicioCasos } from '../modules/casos/casos.service.js';
 import { estadoAsistenteIa, generarBorradorCaso } from '../modules/casos/asistenteIa.service.js';
 import { importarCasoDesdeTexto } from '../modules/casos/importarCasoDesdeTexto.js';
+import { responder as responderHttp } from '../http/responder.js';
 
-/**
- * Convierte un error en la respuesta JSON estándar `{ error, codigo?, errores? }`.
- * Los errores 5xx nunca exponen el mensaje interno (puede contener datos de la
- * base de datos); solo se registra en consola el código técnico.
- * @param {import('express').Response} res
- * @param {Error & { statusCode?: number, codigo?: string, errores?: string[] }} error
- */
+/** Respuesta JSON de errores del módulo casos (incluye codigo/errores). */
 function responder(res, error) {
-  const status = Number.isInteger(error?.statusCode) ? error.statusCode : 500;
-  const cuerpo = {
-    error: status >= 500
-      ? 'Ocurrió un error interno al procesar la solicitud.'
-      : error.message
-  };
-
-  if (error?.codigo && status < 500) {
-    cuerpo.codigo = error.codigo;
-  }
-  if (Array.isArray(error?.errores)) {
-    cuerpo.errores = error.errores;
-  }
-  if (status >= 500) {
-    console.error('Error en casos:', error?.code || error?.message);
-  }
-
-  return res.status(status).json(cuerpo);
+  return responderHttp(res, error, { logEtiqueta: 'casos' });
 }
 
 /**
@@ -102,7 +80,9 @@ function ocultarRespuestasCorrectas(caso) {
         ? escena.decisiones.map((decision) => ({
           ...decision,
           opciones: Array.isArray(decision.opciones)
-            ? decision.opciones.map(({ esCorrecta, explicacion, fundamentoTeorico, ...opcion }) => opcion)
+            ? decision.opciones.map(
+              ({ esCorrecta: _c, explicacion: _e, fundamentoTeorico: _f, ...opcion }) => opcion
+            )
             : decision.opciones
         }))
         : escena.decisiones

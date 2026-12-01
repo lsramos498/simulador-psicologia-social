@@ -56,7 +56,7 @@ Porque el servicio ya tiene reglas de aplicación (estados, permisos, transaccio
 Responsabilidades separadas (construcción, validación, casos de uso, persistencia). Evita una God Class única.
 
 **¿Qué antipatrón corregiste?**  
-La gestión de casos ajenos: ahora solo el creador o un administrador pueden modificar/publicar/archivar.
+Varios, todos cerrados: (1) gestión de casos ajenos — solo el creador o un administrador pueden modificar/publicar/archivar; (2) God Class del repositorio — mapeo MySQL separado en `casos.repository.mapeo.js`; (3) a nivel proyecto — el cierre automático ya no vive en las rutas HTTP (`actividades.composicion.js`). Evidencia: `docs/ANTIPATRONES.md` y `backend/src/modules/casos/ANTIPATRONES.md` (cero pendientes).
 
 **¿Se puede editar el contenido después de crearlo?**  
 Sí, en borrador propio: `PATCH` de escenas, preguntas y opciones (con explicación). Los publicados no se editan.

@@ -1,4 +1,5 @@
 import { ROLES, tienePermiso, tieneRol } from './autorizacion.js';
+import { consultarAutorizacionEnBD } from './acceso.autorizacionConsulta.js';
 
 /**
  * Middlewares de autorización para proteger rutas.
@@ -63,20 +64,6 @@ export function requierePermiso(permiso) {
  * obtenerActividadId indica de dónde sale la actividad de la ruta
  * (por defecto, req.params.id).
  */
-async function consultarAutorizacionEnBD(actividadId, estudianteId) {
-  const { pool } = await import('../../config/database.js');
-  const [filas] = await pool.execute(
-    `SELECT 1 AS ok
-       FROM EstudianteAutorizado
-      WHERE actividad_id = ?
-        AND estudiante_id = ?
-        AND estado = 'Autorizado'
-      LIMIT 1`,
-    [actividadId, estudianteId]
-  );
-  return filas.length > 0;
-}
-
 export function requiereActividadAutorizada(
   obtenerActividadId = (req) => req.params?.id,
   consultarAutorizacion = consultarAutorizacionEnBD

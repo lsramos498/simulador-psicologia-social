@@ -176,32 +176,7 @@ export function crearRutasSesiones(obtenerServicio) {
   return router;
 }
 
-let servicioPorDefecto;
+import { obtenerServicioSesiones } from '../modules/sesiones/sesiones.composicion.js';
 
-export async function obtenerServicioSesiones() {
-  if (!servicioPorDefecto) {
-    const { pool } = await import('../config/database.js');
-    const { crearRepositorioSesiones } = await import('../modules/sesiones/sesiones.repository.js');
-    const { crearServicioSesiones } = await import('../modules/sesiones/sesiones.service.js');
-    const { crearRepositorioNotificaciones } = await import(
-      '../modules/notificaciones/notificaciones.repository.js'
-    );
-    const { crearTransporteNotificaciones } = await import(
-      '../modules/notificaciones/notificaciones.transporte.js'
-    );
-    const { crearServicioNotificaciones } = await import(
-      '../modules/notificaciones/notificaciones.service.js'
-    );
-    const repoNotif = crearRepositorioNotificaciones(pool);
-    const transporte = await crearTransporteNotificaciones(repoNotif);
-    const notificaciones = crearServicioNotificaciones(transporte, repoNotif);
-    servicioPorDefecto = crearServicioSesiones(
-      crearRepositorioSesiones(pool),
-      () => new Date(),
-      notificaciones
-    );
-  }
-  return servicioPorDefecto;
-}
-
+export { obtenerServicioSesiones };
 export default crearRutasSesiones(obtenerServicioSesiones);

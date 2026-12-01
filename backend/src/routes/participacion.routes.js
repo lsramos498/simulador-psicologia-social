@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { autenticar } from '../modules/acceso/autenticar.middleware.js';
+import { responder as responderHttp } from '../http/responder.js';
 
 const ESTADOS_HTTP = {
   SESION_NO_EXISTE: 404,
@@ -15,19 +16,11 @@ const ESTADOS_HTTP = {
 };
 
 function responder(res, error) {
-  if (error instanceof TypeError) {
-    return res.status(400).json({ error: error.message });
-  }
-
-  const status = Number.isInteger(error?.statusCode)
-    ? error.statusCode
-    : (ESTADOS_HTTP[error?.codigo] ?? 500);
-  if (status >= 500) {
-    console.error('Error en participación:', error?.code || error?.message);
-    return res.status(500).json({ error: 'Ocurrió un error interno al procesar la solicitud.' });
-  }
-
-  return res.status(status).json({ error: error.message, codigo: error.codigo });
+  return responderHttp(res, error, {
+    typeErrorAs400: true,
+    mapaCodigos: ESTADOS_HTTP,
+    logEtiqueta: 'participación'
+  });
 }
 
 export function crearRutasParticipacion(obtenerServicio, opciones = {}) {
@@ -90,7 +83,9 @@ async function obtenerServicioPorDefecto() {
 
 export default crearRutasParticipacion(obtenerServicioPorDefecto, {
   antes: async () => {
-    const { obtenerServicioSesiones } = await import('./sesiones.routes.js');
+    const { obtenerServicioSesiones } = await import(
+      '../modules/sesiones/sesiones.composicion.js'
+    );
     await (await obtenerServicioSesiones()).cerrarVencidas();
   }
 });

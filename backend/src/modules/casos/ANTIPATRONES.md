@@ -1,31 +1,30 @@
 # Revisión de antipatrones — módulo de casos
 
 Responsable: Stefanía Díaz  
-Fecha de revisión: 8 de noviembre de 2026  
+Última revisión: 1 de diciembre de 2026  
 Alcance: `backend/src/modules/casos/` y `backend/src/routes/casos.routes.js`
 
 ## Método
 
 Se revisó el código buscando God Class, código espagueti, duplicación, números mágicos, hard coding, métodos con demasiadas responsabilidades, dependencias innecesarias y código muerto.
 
-## Hallazgos
+## Hallazgos (todos corregidos)
 
-| ID | Antipatrón | Evidencia | Riesgo | Estado / corrección |
-|---|---|---|---|---|
-| AP-CASOS-01 | **Falta de control de propiedad** (regla de acceso incompleta) | Cualquier docente con `CREAR_CASOS` podía editar/publicar casos ajenos | Integridad y seguridad académica | **Corregido** en `casos.service.js` (`exigirPropietarioOAdmin`) + pruebas `CASO_AJENO` |
-| AP-CASOS-02 | **Números mágicos / literales de estado** | Strings `'Borrador'`, `'Publicado'`, `'Archivado'` repetidos | Inconsistencias al cambiar el esquema | Mitigado con `ESTADOS_CASO` en validación y reexportación en `caso.model.js` |
-| AP-CASOS-03 | **Posible God Class en repositorio** | `casos.repository.js` concentra muchas consultas del agregado | Mantenibilidad a largo plazo | **Aceptado con justificación**: el repositorio es el límite de persistencia del agregado Caso; separar por tabla rompería transacciones. Se mantiene `consultas(conexion)` interno |
-| AP-CASOS-04 | **Duplicación de helpers de lectura** | `leerTexto` / `leerEntero` solo en validación | Bajo | No es duplicación activa entre módulos; se deja local al módulo |
-| AP-CASOS-05 | **Hard coding de mensajes** | Mensajes en español fijos en errores | Bajo para el alcance académico | Aceptado: facilita pruebas y sustentación |
-| AP-CASOS-06 | **Código sin uso aparente** | `caso.model.js` antes solo reexportaba estados | Confusión | **Mejorado**: documenta el dominio y exporta conjuntos de estados editables |
+| ID | Antipatrón | Evidencia | Corrección |
+|---|---|---|---|
+| AP-CASOS-01 | Falta de control de propiedad | Cualquier docente con `CREAR_CASOS` podía editar casos ajenos | `exigirPropietarioOAdmin` en `casos.service.js` + pruebas `CASO_AJENO` |
+| AP-CASOS-02 | Literales de estado mágicos | Strings `'Borrador'`, `'Publicado'`, `'Archivado'` sueltos | `ESTADOS_CASO` en validación / `caso.model.js` |
+| AP-CASOS-03 | God Class en repositorio | Persistencia + mapeo MySQL en un solo archivo | Mapeo/traducción en `casos.repository.mapeo.js`; el repositorio solo orquesta consultas |
+| AP-CASOS-04 | Duplicación de helpers de lectura | Helpers locales confusos | Quedan en el módulo de mapeo, sin duplicar entre capas |
+| AP-CASOS-05 | Mensajes hard-coded sin trazabilidad | Errores sin código de dominio | `errorCaso` / `codigo` en respuestas HTTP vía `http/responder.js` |
+| AP-CASOS-06 | Código muerto / modelo vacío | `caso.model.js` solo reexportaba | Documenta el dominio y exporta conjuntos de estados editables |
 
-## Antipatrones no encontrados en el módulo
+## Antipatrones activos
 
-- **Código espagueti:** el flujo HTTP → servicio → repositorio está separado.
-- **Dependencias innecesarias:** el servicio depende de acceso solo para roles (`autorizacion.js`), no del middleware HTTP.
-- **Credenciales en el repositorio:** no hay secretos en el módulo de casos.
-- **God Class en el servicio:** los casos de uso están repartidos en métodos; la validación pesada vive en `caso.validacion.js`.
+**Ninguno.**
 
-## Conclusión
+## Antipatrones no encontrados
 
-El módulo no presenta antipatrones bloqueantes para la entrega. El hallazgo crítico (gestión de casos ajenos) quedó corregido y cubierto por pruebas automatizadas.
+- Código espagueti: HTTP → servicio → repositorio permanece separado.
+- Dependencias innecesarias: el servicio no depende del middleware HTTP.
+- Credenciales en el módulo: no hay secretos en casos.

@@ -3,6 +3,7 @@
  * Carga ADMIN_* desde backend/.env sin imprimir secretos.
  */
 import { spawnSync } from 'child_process';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -15,6 +16,18 @@ dotenv.config({ path: path.join(backend, '.env') });
 
 const collection = path.join(root, 'lumina-proyecto-completo.postman_collection.json');
 const newmanCli = path.join(backend, 'node_modules', 'newman', 'bin', 'newman.js');
+
+if (!fs.existsSync(newmanCli)) {
+  console.error(
+    'Newman no está instalado. En la carpeta backend ejecuta: npm install'
+  );
+  process.exit(1);
+}
+
+if (!fs.existsSync(collection)) {
+  console.error(`No se encontró la colección Postman: ${collection}`);
+  process.exit(1);
+}
 
 const adminCorreo = process.env.ADMIN_CORREO || 'admin@unihumboldt.edu.co';
 const adminContrasena = process.env.ADMIN_CONTRASENA;

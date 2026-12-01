@@ -15,75 +15,15 @@
  *  - Los UPDATE de estado y de datos básicos del caso incluyen el estado esperado en el WHERE,
  *    y devuelven `affectedRows` para que el servicio detecte carreras.
  */
-import { errorCaso } from './caso.errores.js';
-import { repararTextoUtf8 } from '../../utils/textoUtf8.js';
-
-// MySQL devuelve los BOOLEAN/TINYINT como 0 o 1; el API los entrega como true/false.
-function aBooleano(valor) {
-  return valor === true || valor === 1;
-}
-
-// Los DECIMAL llegan como texto desde mysql2; se convierten a número (null se conserva).
-function aNumero(valor) {
-  return valor == null ? null : Number(valor);
-}
-
-/**
- * Traduce errores técnicos de MySQL a errores de dominio. Hoy solo cubre
- * ER_DUP_ENTRY (UNIQUE violado: mismo orden o mismo nombre) → `DUPLICADO` 409.
- * Cualquier otro error se devuelve igual y la ruta lo responderá como 500.
- * @param {Error & { code?: string }} error
- * @returns {Error} Error de dominio o el original.
- */
-function traducirMysql(error) {
-  if (error?.code !== 'ER_DUP_ENTRY') {
-    return error;
-  }
-  return errorCaso(
-    'DUPLICADO',
-    'Ya existe un registro con el mismo orden o el mismo nombre.',
-    409
-  );
-}
-
-/**
- * Convierte una fila de la tabla Caso al objeto del API, con las listas de
- * personajes y escenas vacías y la rúbrica en null (las llena `obtenerCompleto`).
- */
-function mapCaso(fila) {
-  return {
-    id: fila.id,
-    creadorId: fila.creadorId,
-    titulo: repararTextoUtf8(fila.titulo),
-    desarrolloSituacional: repararTextoUtf8(fila.desarrolloSituacional),
-    contextoHistoria: repararTextoUtf8(fila.contextoHistoria),
-    tiempoEstimadoSegundos: Number(fila.tiempoEstimadoSegundos),
-    estado: fila.estado,
-    fechaCreacion: fila.fechaCreacion,
-    fechaActualizacion: fila.fechaActualizacion,
-    personajes: [],
-    escenas: [],
-    rubrica: null
-  };
-}
-
-/**
- * Ejecuta una consulta `... IN (?, ?, ...)` armando los marcadores según la
- * cantidad de ids. Con una lista vacía devuelve [] sin consultar (un `IN ()`
- * vacío sería un error de sintaxis en MySQL).
- * @param {object} conexion  Pool o conexión de mysql2.
- * @param {number[]} ids  Valores para el IN.
- * @param {string} sql  Consulta que termina justo antes del paréntesis del IN.
- * @returns {Promise<object[]>} Filas encontradas.
- */
-async function consultarPorIds(conexion, ids, sql) {
-  if (!ids.length) {
-    return [];
-  }
-  const marcas = ids.map(() => '?').join(', ');
-  const [filas] = await conexion.execute(`${sql} (${marcas})`, ids);
-  return filas;
-}
+import {
+  aBooleano,
+  aNumero,
+  traducirMysql,
+  mapCaso,
+  consultarPorIds,
+  repararTextoUtf8,
+  errorCaso
+} from './casos.repository.mapeo.js';
 
 /**
  * Fábrica del repositorio de casos.

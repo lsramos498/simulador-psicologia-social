@@ -2,15 +2,7 @@ import { Router } from 'express';
 import { autenticar } from '../modules/acceso/autenticar.middleware.js';
 import { requiereRol } from '../modules/acceso/autorizar.middleware.js';
 import { ROLES, tieneRol } from '../modules/acceso/autorizacion.js';
-
-function responder(res, error) {
-  const status = Number.isInteger(error?.statusCode) ? error.statusCode : 500;
-  return res.status(status).json({
-    error: status >= 500
-      ? 'Ocurrió un error interno al procesar la solicitud.'
-      : error.message
-  });
-}
+import { responder } from '../http/responder.js';
 
 export function crearRutasGrupos(servicio) {
   const router = Router();

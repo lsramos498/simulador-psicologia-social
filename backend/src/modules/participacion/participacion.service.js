@@ -17,15 +17,6 @@ function validarId(valor) {
   }
 }
 
-function comprobarPropietario(sesion, estudianteId) {
-  if (!sesion) {
-    throw errorParticipacion('SESION_NO_EXISTE', 'La sesión no existe.', 404);
-  }
-  if (Number(sesion.estudianteId) !== Number(estudianteId)) {
-    throw errorParticipacion('SESION_AJENA', 'La sesión no pertenece al estudiante indicado.', 403);
-  }
-}
-
 function normalizarActor(actor) {
   if (typeof actor === 'number') {
     return { id: actor, roles: [] };
@@ -116,7 +107,7 @@ export function crearServicioParticipacion(repositorio, eventos = new EventosPar
       if (sesion.estado === ESTADOS_SESION.FINALIZADO) {
         return filas;
       }
-      return filas.map(({ esCorrecta, ...resto }) => resto);
+      return filas.map(({ esCorrecta: _esCorrecta, ...resto }) => resto);
     },
     async progreso(sesionId, actor) {
       validarId(sesionId);
