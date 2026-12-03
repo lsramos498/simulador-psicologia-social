@@ -1,10 +1,17 @@
 /**
- * Composición del módulo de sesiones (wiring de dependencias).
- * Evita que las rutas HTTP sean el único lugar que construye el servicio.
+ * Composición (wiring) del módulo de sesiones.
+ *
+ * Construye el servicio con repositorio MySQL y notificaciones.
+ * Exportado para rutas HTTP y para que actividades/participación no
+ * importen `*.routes.js` solo para obtener el servicio.
  */
 
 let servicioPorDefecto;
 
+/**
+ * Devuelve el servicio de sesiones (singleton perezoso).
+ * @returns {Promise<object>}
+ */
 export async function obtenerServicioSesiones() {
   if (!servicioPorDefecto) {
     const { pool } = await import('../../config/database.js');

@@ -1,7 +1,19 @@
+/**
+ * Servicio de notificaciones (correo + registro en BD).
+ *
+ * Usa Factory/Strategy (`notificaciones.factory` / `.strategy`) para armar
+ * el mensaje según el tipo (convocatoria, cambio de estudiante, comentario…).
+ * El transporte (SMTP/Brevo/Ethereal) se inyecta desde fuera.
+ */
 import {
   obtenerCreadorNotificacion
 } from './notificaciones.factory.js';
 
+/**
+ * @param {{ enviar: Function }} transporte Envío real del correo.
+ * @param {object|null} [repositorio] Persistencia opcional en tabla Notificacion.
+ * @returns {Readonly<object>}
+ */
 export function crearServicioNotificaciones(transporte, repositorio = null) {
   if (
     !transporte ||

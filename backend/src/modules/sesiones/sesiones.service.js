@@ -1,3 +1,11 @@
+/**
+ * Servicio de sesiones de simulación.
+ *
+ * Ciclo de vida: preparar al iniciar actividad → estudiante pasa a En curso →
+ * finalizar con evaluación (nota) → cierres automáticos / docente.
+ * Usa el patrón State (`sesion.state.js`) y reglas en `sesiones.reglas.js`
+ * (RF-22 ingreso tardío, ventanas, intentos, repetición).
+ */
 import { esIngresoTardio } from '../acceso/ingresoTardio.js';
 import { crearErrorHttp } from '../acceso/errores.js';
 import { calcularEvaluacion } from '../evaluacion/evaluacion.js';
@@ -17,6 +25,13 @@ import {
   convertirSesionBD
 } from './sesiones.reglas.js';
 
+/**
+ * Fábrica del servicio de sesiones.
+ * @param {object} repositorio Repositorio con transacciones y consultas.
+ * @param {Function} [reloj] Reloj inyectable.
+ * @param {object|null} [notificaciones] Notificaciones al finalizar (opcional).
+ * @returns {object}
+ */
 export function crearServicioSesiones(repositorio, reloj = () => new Date(), notificaciones = null) {
   if (!repositorio || typeof repositorio.enTransaccion !== 'function') {
     throw new TypeError('Se requiere el repositorio de sesiones.');

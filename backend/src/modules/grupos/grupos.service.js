@@ -1,3 +1,8 @@
+/**
+ * Servicio de grupos de estudiantes.
+ * El docente crea grupos, asigna/retira miembros y los usa al programar actividades.
+ */
+
 function errorHttp(message, statusCode = 400) {
   const error = new Error(message);
   error.statusCode = statusCode;

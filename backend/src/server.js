@@ -1,4 +1,12 @@
-﻿import 'dotenv/config';
+﻿/**
+ * Punto de entrada de la API Lumina.
+ *
+ * - Carga variables de entorno (dotenv).
+ * - Escucha en `PORT` (por defecto 3000).
+ * - Ejecuta cada minuto el cierre automático de actividades vencidas
+ *   (lógica de dominio en `actividades.composicion`, no en las rutas HTTP).
+ */
+import 'dotenv/config';
 import app from './app.js';
 import {
   ejecutarCierreAutomaticoActividades

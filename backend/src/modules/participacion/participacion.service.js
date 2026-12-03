@@ -1,3 +1,10 @@
+/**
+ * Servicio de participación del estudiante (Valeria Tobar / equipo).
+ *
+ * Registrar/cambiar respuestas mientras la sesión está En curso, consultar
+ * progreso y retroalimentación al finalizar. No revela `esCorrecta` hasta
+ * que la sesión esté Finalizado.
+ */
 import { ROLES, tieneRol } from '../acceso/autorizacion.js';
 import { registrarRespuesta } from './registrarRespuesta.js';
 import { puedeModificarRespuesta } from './puedeModificarRespuesta.js';
@@ -42,6 +49,12 @@ function comprobarAccesoConsulta(sesion, actorCrudo) {
   }
 }
 
+/**
+ * Fábrica del servicio de participación.
+ * @param {object} repositorio Persistencia de respuestas/sesiones.
+ * @param {EventosParticipacion} [eventos] Observer de eventos (notificación interna).
+ * @returns {object}
+ */
 export function crearServicioParticipacion(repositorio, eventos = new EventosParticipacion()) {
   eventos.suscribir((evento) => {
     crearNotificacionInterna(evento);

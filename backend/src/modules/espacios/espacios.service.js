@@ -1,3 +1,6 @@
+/**
+ * Servicio de espacios académicos (asignatura / contexto de la actividad).
+ */
 import { crearErrorHttp } from '../acceso/errores.js';
 
 function texto(valor) {

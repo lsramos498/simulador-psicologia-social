@@ -1,4 +1,12 @@
-﻿export const ESTADOS_SESION = Object.freeze({
+﻿/**
+ * Patrón State de la sesión de simulación.
+ *
+ * Estados: Sin iniciar → En curso → Finalizado.
+ * Cada estado concreta qué transiciones son válidas; la clase
+ * `SesionSimulacion` delega en el estado actual.
+ */
+
+export const ESTADOS_SESION = Object.freeze({
   SIN_INICIAR: 'Sin iniciar',
   EN_CURSO: 'En curso',
   FINALIZADO: 'Finalizado'

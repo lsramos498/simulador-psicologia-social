@@ -1,6 +1,8 @@
 /**
  * Reglas y helpers de dominio de sesiones (mapeo, ventanas, transiciones).
- * Separados del servicio para no concentrar todos los casos de uso en un solo archivo.
+ *
+ * Separados del servicio (SRP): mapeo fila→objeto, ingreso a actividad,
+ * tiempo agotado y cambios de estado. El servicio orquesta casos de uso.
  */
 import { crearErrorHttp } from '../acceso/errores.js';
 import { ESTADOS_SESION, MOTIVOS_CIERRE, SesionSimulacion } from './sesion.state.js';

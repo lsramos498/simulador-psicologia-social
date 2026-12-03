@@ -1,4 +1,11 @@
-﻿export function crearRepositorioActividades(pool) {
+﻿/**
+ * Repositorio MySQL de actividades programadas y convocatorias.
+ * Solo SQL parametrizado; sin reglas de negocio (esas van en el servicio).
+ *
+ * @param {object} pool Pool mysql2/promise.
+ * @returns {object}
+ */
+export function crearRepositorioActividades(pool) {
   if (
     !pool ||
     typeof pool.execute !== 'function' ||

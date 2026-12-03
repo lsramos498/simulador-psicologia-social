@@ -1,3 +1,9 @@
+/**
+ * Cálculo de nota al cerrar una sesión de simulación.
+ * Escala oficial 0–5: proporción de aciertos × NOTA_MAXIMA.
+ * Preguntas sin respuesta cuentan como cero.
+ */
+
 /** Escala oficial de la rúbrica (máximo = todos los aciertos). */
 export const NOTA_MAXIMA = 5;
 

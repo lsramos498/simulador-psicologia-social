@@ -1,4 +1,14 @@
-﻿import { TIPOS_NOTIFICACION } from '../notificaciones/notificaciones.factory.js';
+﻿/**
+ * Servicio de actividades programadas (Laura Ramos / equipo).
+ *
+ * RF de programación: crear actividad sobre un caso publicado, convocar
+ * estudiantes, iniciar/cerrar, agregar/retirar convocados y cierre automático
+ * por fechaFin. Emite notificaciones de convocatoria y cambio de estudiante.
+ *
+ * Validación de fechas/datos: `actividades.validacion.js`.
+ * Persistencia: `actividades.repository.js`.
+ */
+import { TIPOS_NOTIFICACION } from '../notificaciones/notificaciones.factory.js';
 import { ACCIONES_CAMBIO_ESTUDIANTE } from '../notificaciones/notificaciones.strategy.js';
 import { urlAccesoEstudiante } from '../../utils/urlAcceso.js';
 import {
@@ -12,6 +22,14 @@ import {
 
 export { ESTADOS_ACTIVIDAD };
 
+/**
+ * Fábrica del servicio de actividades.
+ * @param {object} repositorio Repositorio con `enTransaccion` y consultas de actividad.
+ * @param {Function} crearCodigoAutorizacion Generador de código/hash (módulo acceso).
+ * @param {Function} [reloj] Reloj inyectable para pruebas.
+ * @param {object|null} [notificaciones] Servicio de notificaciones (opcional).
+ * @returns {object}
+ */
 export function crearServicioActividades(
   repositorio,
   crearCodigoAutorizacion,

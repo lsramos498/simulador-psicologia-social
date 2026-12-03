@@ -1,4 +1,14 @@
-
+/**
+ * Servicio de acceso (Sofía Gallego).
+ *
+ * Casos de uso de autenticación e ingreso:
+ * - Docente/admin: correo + contraseña → JWT.
+ * - Estudiante: OTP por correo (tabla CodigoLoginEstudiante) → JWT.
+ * - Ingreso legado con código de autorización de actividad (si aplica).
+ *
+ * No conoce Express: solo reglas de negocio y el repositorio.
+ * Depende de: codigos, contrasenas, tokens, limiteIntentos, notificaciones.
+ */
 import { ROLES, tieneRol } from './autorizacion.js';
 import {
   crearCodigoAutorizacion,
@@ -28,6 +38,12 @@ const MENSAJE_CODIGO_SESION =
 
 const OTP_MINUTOS = 15;
 
+/**
+ * Fábrica del servicio de acceso.
+ * @param {object} repositorio Repositorio de acceso (MySQL o fake en tests).
+ * @param {object} [deps] Dependencias opcionales (reloj, límite de intentos, mail, generador OTP).
+ * @returns {object} API del servicio (ingresar, enviarCodigo, etc.).
+ */
 export function crearServicioAcceso(repositorio, {
   reloj = () => new Date(),
   limiteIntentos = crearLimiteIntentos(),

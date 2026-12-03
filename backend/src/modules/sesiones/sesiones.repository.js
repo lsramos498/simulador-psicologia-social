@@ -1,3 +1,10 @@
+/**
+ * Repositorio MySQL de sesiones de simulación.
+ * Consultas y transacciones; sin reglas de negocio (van en el servicio).
+ *
+ * @param {object} pool Pool mysql2/promise.
+ * @returns {object}
+ */
 export function crearRepositorioSesiones(pool) {
   if (!pool || typeof pool.getConnection !== 'function') {
     throw new TypeError('Se requiere una conexión a la base de datos (pool de MySQL).');

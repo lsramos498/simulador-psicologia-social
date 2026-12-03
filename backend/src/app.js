@@ -1,4 +1,10 @@
-﻿import express from 'express';
+﻿/**
+ * Aplicación Express de Lumina (API Backend).
+ *
+ * Monta CORS, JSON y las rutas por módulo bajo `/api/...`.
+ * No arranca el servidor: eso lo hace `server.js`.
+ */
+import express from 'express';
 import cors from 'cors';
 import healthRoutes from './routes/health.routes.js';
 import casosRoutes from './routes/casos.routes.js';

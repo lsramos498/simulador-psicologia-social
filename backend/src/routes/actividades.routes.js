@@ -1,3 +1,7 @@
+/**
+ * Rutas HTTP de actividades (`/api/actividades`).
+ * Traduce request/response; la lógica vive en el servicio de actividades.
+ */
 import { Router } from 'express';
 import { autenticar } from '../modules/acceso/autenticar.middleware.js';
 import { requiereRol } from '../modules/acceso/autorizar.middleware.js';
@@ -6,6 +10,10 @@ import { crearControladorActividades } from '../modules/actividades/actividades.
 import { servicioActividadesLazy } from '../modules/actividades/actividades.composicion.js';
 import { responder } from '../http/responder.js';
 
+/**
+ * @param {object} servicio Servicio de actividades (real o lazy).
+ * @returns {import('express').Router}
+ */
 export function crearRutasActividades(servicio) {
   const router = Router();
   const controlador = crearControladorActividades(servicio);

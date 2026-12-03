@@ -1,9 +1,12 @@
 /**
- * Consultas de autorización de actividad (capa de datos).
- * El middleware HTTP no habla con MySQL directamente.
+ * Persistencia de autorización de actividad (capa de datos).
+ *
+ * Usado por `requiereActividadAutorizada` (middleware). El middleware no
+ * ejecuta SQL: solo inyecta esta función (DIP).
  */
 
 /**
+ * Indica si el estudiante está convocado y en estado Autorizado.
  * @param {number} actividadId
  * @param {number} estudianteId
  * @returns {Promise<boolean>}

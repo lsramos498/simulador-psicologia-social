@@ -1,4 +1,8 @@
-﻿import { ROLES, tieneRol } from '../acceso/autorizacion.js';
+﻿/**
+ * Controlador HTTP de actividades.
+ * Extrae el docente de `req.usuario`, llama al servicio y responde JSON.
+ */
+import { ROLES, tieneRol } from '../acceso/autorizacion.js';
 
 function obtenerDocenteAutenticado(req) {
   const docenteId = Number(req.usuario?.id);

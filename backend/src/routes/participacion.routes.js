@@ -1,3 +1,7 @@
+/**
+ * Rutas HTTP de participación (`/api/participacion`).
+ * Respuestas, progreso y retroalimentación de una sesión.
+ */
 import { Router } from 'express';
 import { autenticar } from '../modules/acceso/autenticar.middleware.js';
 import { responder as responderHttp } from '../http/responder.js';

@@ -1,4 +1,10 @@
-// El pool se recibe desde config/database.js; este módulo no crea conexiones globales.
+/**
+ * Repositorio MySQL de participación (respuestas y consultas de sesión).
+ * El pool se inyecta desde `config/database.js`; este módulo no crea conexiones globales.
+ *
+ * @param {object} pool Pool mysql2/promise.
+ * @returns {object}
+ */
 export function crearRepositorioParticipacion(pool) {
   function consultas(conexion) {
     return {

@@ -1,10 +1,17 @@
 /**
- * Composición del módulo de actividades (wiring de dependencias).
- * El cierre automático y el servicio viven aquí — no en las rutas HTTP.
+ * Composición (wiring) del módulo de actividades.
+ *
+ * Aquí se construye el servicio real con repositorio, códigos y notificaciones.
+ * Las rutas HTTP y `server.js` consumen este módulo; no se arman dependencias
+ * dentro de `*.routes.js` (evita acoplar el servidor a la capa HTTP).
  */
 
 let servicioPorDefecto;
 
+/**
+ * Devuelve el servicio de actividades (singleton perezoso).
+ * @returns {Promise<object>}
+ */
 export async function obtenerServicioActividades() {
   if (!servicioPorDefecto) {
     const { pool } = await import('../../config/database.js');
@@ -37,8 +44,8 @@ export async function obtenerServicioActividades() {
 }
 
 /**
- * Proxy perezoso compatible con crearRutasActividades / controlador.
- * Incluye alIniciar → sesiones sin importar rutas HTTP.
+ * Proxy perezoso compatible con `crearRutasActividades` / controlador.
+ * `alIniciar` prepara sesiones vía composición de sesiones (sin importar rutas).
  */
 export const servicioActividadesLazy = {
   async crear(datos, docenteId) {
@@ -88,7 +95,11 @@ export const servicioActividadesLazy = {
   }
 };
 
-/** Job de dominio: cierra actividades vencidas. Usado por server.js. */
+/**
+ * Job de dominio: cierra actividades vencidas.
+ * Usado por `server.js` cada minuto.
+ * @returns {Promise<number>} cantidad de actividades cerradas
+ */
 export async function ejecutarCierreAutomaticoActividades() {
   const servicio = await obtenerServicioActividades();
   const cerradas = await servicio.cerrarVencidas();

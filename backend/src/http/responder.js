@@ -1,10 +1,13 @@
 /**
- * Respuesta HTTP uniforme para errores de dominio / validación.
- * Las rutas no deben redefinir este helper.
+ * Respuestas HTTP de error compartidas por las rutas de Lumina.
+ *
+ * Traduce errores de dominio (`statusCode`, `codigo`, `errores`) a JSON
+ * `{ error, codigo?, errores? }`. Los 5xx nunca exponen el mensaje interno.
  *
  * @param {import('express').Response} res
  * @param {Error & { statusCode?: number, codigo?: string, errores?: string[] }} error
- * @param {{ mapaCodigos?: Record<string, number>, typeErrorAs400?: boolean }} [opciones]
+ * @param {{ mapaCodigos?: Record<string, number>, typeErrorAs400?: boolean, logEtiqueta?: string }} [opciones]
+ * @returns {import('express').Response}
  */
 export function responder(res, error, opciones = {}) {
   if (opciones.typeErrorAs400 && error instanceof TypeError) {

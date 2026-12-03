@@ -1,4 +1,13 @@
-﻿import 'dotenv/config';
+﻿/**
+ * Pool de conexiones MySQL (mysql2/promise) para toda la API.
+ *
+ * Requiere en `.env`: DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD.
+ * Opcional: DB_TIMEZONE (por defecto -05:00, Colombia).
+ *
+ * Los módulos reciben este `pool` por inyección (DIP); las pruebas pueden
+ * pasar un pool falso sin tocar este archivo.
+ */
+import 'dotenv/config';
 import mysql from 'mysql2/promise';
 import { configurarZonaHorariaMySql } from './configurarZonaHoraria.js';
 

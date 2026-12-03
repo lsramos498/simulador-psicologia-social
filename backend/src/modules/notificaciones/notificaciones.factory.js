@@ -1,3 +1,9 @@
+/**
+ * Factory Method + Strategy de notificaciones.
+ *
+ * Según el tipo (CONVOCATORIA, CAMBIO_ESTUDIANTE, etc.) elige el creador
+ * que instancia la estrategia que arma el mensaje (asunto, HTML, texto).
+ */
 import {
   NotificacionConvocatoriaStrategy,
   NotificacionCambioEstudianteStrategy,

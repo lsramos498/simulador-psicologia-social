@@ -1,6 +1,8 @@
 /**
  * Validación y normalización de datos de actividades.
- * Separado del servicio para evitar una God Class de casos de uso + parsing.
+ *
+ * Separado del servicio (SRP): aquí solo parsing de fechas, ids y payload
+ * de creación; el servicio aplica las reglas de negocio y persistencia.
  */
 
 const MAX_INT_MYSQL = 2147483647;

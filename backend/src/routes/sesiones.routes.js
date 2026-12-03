@@ -1,3 +1,7 @@
+/**
+ * Rutas HTTP de sesiones (`/api/sesiones`).
+ * Inicio/cierre de sesión del estudiante, resultado y reporte de participación.
+ */
 import { Router } from 'express';
 import { autenticar } from '../modules/acceso/autenticar.middleware.js';
 import { requiereActividadAutorizada, requiereRol } from '../modules/acceso/autorizar.middleware.js';
@@ -5,6 +9,10 @@ import { ROLES, tieneRol } from '../modules/acceso/autorizacion.js';
 import { responderErrorHttp } from '../modules/acceso/errores.js';
 import { generarReporteParticipacion } from '../modules/sesiones/reporteParticipacion.js';
 
+/**
+ * @param {Function} obtenerServicio Async que resuelve el servicio de sesiones.
+ * @returns {import('express').Router}
+ */
 export function crearRutasSesiones(obtenerServicio) {
   const router = Router();
 

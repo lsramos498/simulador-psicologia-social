@@ -1,9 +1,13 @@
+/**
+ * Rutas HTTP de grupos de estudiantes (`/api/grupos`).
+ */
 import { Router } from 'express';
 import { autenticar } from '../modules/acceso/autenticar.middleware.js';
 import { requiereRol } from '../modules/acceso/autorizar.middleware.js';
 import { ROLES, tieneRol } from '../modules/acceso/autorizacion.js';
 import { responder } from '../http/responder.js';
 
+/** @param {object} servicio @returns {import('express').Router} */
 export function crearRutasGrupos(servicio) {
   const router = Router();
   const docenteOAdmin = [autenticar, requiereRol(ROLES.DOCENTE, ROLES.ADMINISTRADOR)];
